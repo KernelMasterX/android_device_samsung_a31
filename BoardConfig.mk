@@ -40,14 +40,13 @@ TARGET_2ND_CPU_VARIANT := generic
 TARGET_USES_64_BIT_BINDER := true
 
 # ---------------------------------------------------------
-# Kernel
+# Kernel - Prebuilt Matrixx BPF Patched
 # ---------------------------------------------------------
 
-TARGET_KERNEL_SOURCE := kernel/samsung/a31
-
-# Defconfig deliberately left out until verified from
-# KernelMasterX/android_kernel_samsung_a31.
-# TARGET_KERNEL_CONFIG := ...
+TARGET_FORCE_PREBUILT_KERNEL := true
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image
+BOARD_INCLUDE_DTB_IN_BOOTIMG := false
+BOARD_KERNEL_SEPARATED_DTBO := true
 
 # ---------------------------------------------------------
 # Display
@@ -103,9 +102,6 @@ BOARD_KERNEL_BASE := 0x40078000
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_KERNEL_TAGS_OFFSET := 0x0bc08000
 BOARD_RAMDISK_OFFSET := 0x07c08000
-
-BOARD_INCLUDE_DTB_IN_BOOTIMG := true
-BOARD_KERNEL_SEPARATED_DTBO := true
 
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
 
