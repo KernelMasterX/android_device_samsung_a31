@@ -16,11 +16,15 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.sf.lcd_density=420
 
 # ---------------------------------------------------------
-# Fstab
+# Fstab + Ramdisk
 # ---------------------------------------------------------
 
 PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/rootdir/etc/fstab.mt6768:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.mt6768
+    $(DEVICE_PATH)/rootdir/etc/fstab.mt6768:$(TARGET_COPY_OUT_RAMDISK)/first_stage_ramdisk/fstab.mt6768 \
+    $(DEVICE_PATH)/rootdir/etc/fstab.mt6768:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.mt6768 \
+    $(DEVICE_PATH)/rootdir/etc/init.mt6768.rc:$(TARGET_COPY_OUT_RAMDISK)/first_stage_ramdisk/init.mt6768.rc \
+    $(DEVICE_PATH)/rootdir/etc/init.a31.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.a31.rc \
+    $(DEVICE_PATH)/rootdir/etc/ueventd.mt6768.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.mt6768.rc
 
 # ---------------------------------------------------------
 # Overlay
